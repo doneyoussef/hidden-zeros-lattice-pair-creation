@@ -1,0 +1,1010 @@
+[
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9997598797580067,
+  "ln_mesure": -7.170422237210561e-05,
+  "ln_loi_action": 0.00038128284292361967,
+  "ecart": -0.0004529870652957253
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9997598797580067,
+  "ln_mesure": -0.0004289060920269949,
+  "ln_loi_action": 0.0003069529439613073,
+  "ecart": -0.0007358590359883022
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": 0.9997598797580067,
+  "ln_mesure": 8.682906325703354e-05,
+  "ln_loi_action": 0.0006153000679163367,
+  "ecart": -0.0005284710046593031
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": 0.9997598797580067,
+  "ln_mesure": -0.000525763487129086,
+  "ln_loi_action": 0.0003654950401576003,
+  "ecart": -0.0008912585272866863
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9997598797580067,
+  "ln_mesure": -0.00011692227248022172,
+  "ln_loi_action": 0.0003885720574210189,
+  "ecart": -0.0005054943299012407
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": 0.9997598797580067,
+  "ln_mesure": -0.0004110499563088844,
+  "ln_loi_action": 0.00038583790965935716,
+  "ecart": -0.0007968878659682416
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9999765617361083,
+  "ln_mesure": 0.00937460873016292,
+  "ln_loi_action": 9.223623618607943e-05,
+  "ecart": 0.00928237249397684
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9999765617361083,
+  "ln_mesure": 0.013196312874511128,
+  "ln_loi_action": 6.434956772188912e-05,
+  "ecart": 0.01313196330678924
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": 0.9999765617361083,
+  "ln_mesure": 0.007107083710939398,
+  "ln_loi_action": 0.00012666020408797063,
+  "ecart": 0.0069804235068514275
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": 0.9999765617361083,
+  "ln_mesure": 0.011948652887491204,
+  "ln_loi_action": 7.218186101163239e-05,
+  "ecart": 0.011876471026479572
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9999765617361083,
+  "ln_mesure": 0.009795648510436942,
+  "ln_loi_action": 8.932963504204481e-05,
+  "ecart": 0.009706318875394897
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": 0.9999765617361083,
+  "ln_mesure": 0.011153451148311145,
+  "ln_loi_action": 7.755640557102507e-05,
+  "ecart": 0.011075894742740119
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": 0.8745475482249685,
+  "ln_mesure": 0.5854812986845769,
+  "ln_loi_action": 0.633683351258985,
+  "ecart": -0.04820205257440813
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": 0.8745475482249685,
+  "ln_mesure": 0.39297135846974857,
+  "ln_loi_action": 0.42533766994029576,
+  "ecart": -0.03236631147054719
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": 0.8745475482249685,
+  "ln_mesure": 0.8163106229281885,
+  "ln_loi_action": 0.8327518299566085,
+  "ecart": -0.016441207028420002
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": 0.8745475482249685,
+  "ln_mesure": 0.4524115853339672,
+  "ln_loi_action": 0.468817187663783,
+  "ecart": -0.016405602329815805
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": 0.8745475482249685,
+  "ln_mesure": 0.5575859284151335,
+  "ln_loi_action": 0.6057985779453519,
+  "ecart": -0.04821264953021831
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": 0.8745475482249685,
+  "ln_mesure": 0.4863196359470422,
+  "ln_loi_action": 0.5059787956928641,
+  "ecart": -0.019659159745821886
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": 0.8826111594125995,
+  "ln_mesure": 0.5516370972159954,
+  "ln_loi_action": 0.6032194206608947,
+  "ecart": -0.051582323444899325
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": 0.8826111594125995,
+  "ln_mesure": 0.3668635040293985,
+  "ln_loi_action": 0.40481395141954435,
+  "ecart": -0.03795044739014586
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": 0.8826111594125995,
+  "ln_mesure": 0.7730230561051132,
+  "ln_loi_action": 0.792540846072878,
+  "ecart": -0.019517789967764765
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": 0.8826111594125995,
+  "ln_mesure": 0.4242647740625696,
+  "ln_loi_action": 0.44614093909879726,
+  "ecart": -0.021876165036227635
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": 0.8826111594125995,
+  "ln_mesure": 0.5250891540727196,
+  "ln_loi_action": 0.5766531783978177,
+  "ecart": -0.0515640243250981
+ },
+ {
+  "a": 0.3,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": 0.8826111594125995,
+  "ln_mesure": 0.45691076283947113,
+  "ln_loi_action": 0.48154460283378053,
+  "ecart": -0.024633839994309403
+ },
+ {
+  "a": 0.3,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9998390323173011,
+  "ln_mesure": -0.00011029277342778152,
+  "ln_loi_action": 0.0004276147268681877,
+  "ecart": -0.0005379075002959692
+ },
+ {
+  "a": 0.3,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9998390323173011,
+  "ln_mesure": 0.00010391945163412916,
+  "ln_loi_action": 0.0003398240570372722,
+  "ecart": -0.00023590460540314306
+ },
+ {
+  "a": 0.3,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": 0.9998390323173011,
+  "ln_mesure": 0.00013896373171672977,
+  "ln_loi_action": 0.0006802064491437098,
+  "ecart": -0.00054124271742698
+ },
+ {
+  "a": 0.3,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": 0.9998390323173011,
+  "ln_mesure": 0.0010508678965220463,
+  "ln_loi_action": 0.00040134445003401926,
+  "ecart": 0.000649523446488027
+ },
+ {
+  "a": 0.3,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9998390323173011,
+  "ln_mesure": -0.00014524443090947734,
+  "ln_loi_action": 0.0004337441123043864,
+  "ecart": -0.0005789885432138638
+ },
+ {
+  "a": 0.3,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": 0.9998390323173011,
+  "ln_mesure": -0.00021579157968716183,
+  "ln_loi_action": 0.00042473993831782165,
+  "ecart": -0.0006405315180049835
+ },
+ {
+  "a": 0.3,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": 1.0094112339351782,
+  "ln_mesure": 0.0006098587650111846,
+  "ln_loi_action": -0.0013094736345741738,
+  "ecart": 0.0019193323995853584
+ },
+ {
+  "a": 0.3,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": 1.0094112339351782,
+  "ln_mesure": 0.002585224140059255,
+  "ln_loi_action": -0.003083460898294255,
+  "ecart": 0.00566868503835351
+ },
+ {
+  "a": 0.3,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": 1.0094112339351782,
+  "ln_mesure": -0.0035772137422481662,
+  "ln_loi_action": -0.006657730702427601,
+  "ecart": 0.003080516960179435
+ },
+ {
+  "a": 0.3,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": 1.0094112339351782,
+  "ln_mesure": 0.0016979305560314458,
+  "ln_loi_action": -0.0046056540900619265,
+  "ecart": 0.0063035846460933725
+ },
+ {
+  "a": 0.3,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": 1.0094112339351782,
+  "ln_mesure": 0.0007426915732329232,
+  "ln_loi_action": -0.002291384403694133,
+  "ecart": 0.003034075976927056
+ },
+ {
+  "a": 0.3,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": 1.0094112339351782,
+  "ln_mesure": 0.0007949069189066902,
+  "ln_loi_action": -0.004575635503267357,
+  "ecart": 0.005370542422174047
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": 1.022875036497516,
+  "ln_mesure": 0.0005658524328514127,
+  "ln_loi_action": 0.0026810920260302647,
+  "ecart": -0.002115239593178852
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": 1.022875036497516,
+  "ln_mesure": 0.003009804453191029,
+  "ln_loi_action": -0.0035496604063329183,
+  "ecart": 0.006559464859523948
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": 1.022875036497516,
+  "ln_mesure": -0.009870950023191575,
+  "ln_loi_action": -0.008457453849566449,
+  "ecart": -0.0014134961736251266
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": 1.022875036497516,
+  "ln_mesure": -0.0011563083765974832,
+  "ln_loi_action": -0.006868103178130423,
+  "ecart": 0.00571179480153294
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": 1.022875036497516,
+  "ln_mesure": 0.0004964238086438926,
+  "ln_loi_action": 3.820250097453017e-05,
+  "ecart": 0.0004582213076693624
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": 1.022875036497516,
+  "ln_mesure": -0.0023252407040014215,
+  "ln_loi_action": -0.006440052128632124,
+  "ecart": 0.0041148114246307025
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9865980059283966,
+  "ln_mesure": 0.042382963781097974,
+  "ln_loi_action": 0.05099644373522041,
+  "ecart": -0.008613479954122434
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9865980059283966,
+  "ln_mesure": 0.025642504709479444,
+  "ln_loi_action": 0.03560925203883028,
+  "ecart": -0.009966747329350836
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": 0.9865980059283966,
+  "ln_mesure": 0.05833599377197587,
+  "ln_loi_action": 0.07010030427811904,
+  "ecart": -0.011764310506143176
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": 0.9865980059283966,
+  "ln_mesure": 0.023180458636746355,
+  "ln_loi_action": 0.03996063653110034,
+  "ecart": -0.016780177894353984
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": 0.9865980059283966,
+  "ln_mesure": 0.03993173729136061,
+  "ln_loi_action": 0.04940223737874031,
+  "ecart": -0.0094705000873797
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "dispersion",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": 0.9865980059283966,
+  "ln_mesure": 0.027579143912340915,
+  "ln_loi_action": 0.04292742042843772,
+  "ecart": -0.015348276516096802
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": 0.7833393820762259,
+  "ln_mesure": 1.039403634535088,
+  "ln_loi_action": 1.1236710968108659,
+  "ecart": -0.08426746227577775
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": 0.7833393820762259,
+  "ln_mesure": 0.6739771003692575,
+  "ln_loi_action": 0.742141534757556,
+  "ecart": -0.06816443438829844
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": 0.7833393820762259,
+  "ln_mesure": 1.414625161467976,
+  "ln_loi_action": 1.4495227367486396,
+  "ecart": -0.03489757528066373
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": 0.7833393820762259,
+  "ln_mesure": 0.768887775484792,
+  "ln_loi_action": 0.8124240394588275,
+  "ecart": -0.04353626397403543
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": 0.7833393820762259,
+  "ln_mesure": 0.9818923892510498,
+  "ln_loi_action": 1.0685493983167262,
+  "ecart": -0.08665700906567642
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "wilson",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": 0.7833393820762259,
+  "ln_mesure": 0.8311611097593317,
+  "ln_loi_action": 0.8780454348902269,
+  "ecart": -0.046884325130895244
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": NaN,
+  "ln_mesure": 0.9370426279222669,
+  "ln_loi_action": NaN,
+  "ecart": NaN
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": NaN,
+  "ln_mesure": 0.590191712946849,
+  "ln_loi_action": NaN,
+  "ecart": NaN
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": NaN,
+  "ln_mesure": 1.2927589174869134,
+  "ln_loi_action": NaN,
+  "ecart": NaN
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": NaN,
+  "ln_mesure": 0.6806311704250838,
+  "ln_loi_action": NaN,
+  "ecart": NaN
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": NaN,
+  "ln_mesure": 0.8834488870818596,
+  "ln_loi_action": NaN,
+  "ecart": NaN
+ },
+ {
+  "a": 0.6,
+  "graine": 0,
+  "modele": "ordre4_wilson",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": NaN,
+  "ln_mesure": 0.7405134318116466,
+  "ln_loi_action": NaN,
+  "ecart": NaN
+ },
+ {
+  "a": 0.6,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": 1.0386910627037167,
+  "ln_mesure": -0.005294308551832248,
+  "ln_loi_action": 0.019969338713596883,
+  "ecart": -0.02526364726542913
+ },
+ {
+  "a": 0.6,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": 1.0386910627037167,
+  "ln_mesure": 0.036980446466645125,
+  "ln_loi_action": 0.004823388928316978,
+  "ecart": 0.03215705753832815
+ },
+ {
+  "a": 0.6,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": 1.0386910627037167,
+  "ln_mesure": -0.0177972715084869,
+  "ln_loi_action": 0.007021372439842886,
+  "ecart": -0.024818643948329784
+ },
+ {
+  "a": 0.6,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": 1.0386910627037167,
+  "ln_mesure": -0.019529568143298613,
+  "ln_loi_action": 0.0004988304323569504,
+  "ecart": -0.020028398575655564
+ },
+ {
+  "a": 0.6,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": 1.0386910627037167,
+  "ln_mesure": -0.005863326189200241,
+  "ln_loi_action": 0.015033640165061994,
+  "ecart": -0.020896966354262234
+ },
+ {
+  "a": 0.6,
+  "graine": 1,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": 1.0386910627037167,
+  "ln_mesure": -0.11294772453690842,
+  "ln_loi_action": 0.002137297411186151,
+  "ecart": -0.11508502194809457
+ },
+ {
+  "a": 0.6,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 3.0
+  },
+  "y_etoile": 1.0365077617721923,
+  "ln_mesure": 0.0012278866830581813,
+  "ln_loi_action": -0.005617906857530188,
+  "ecart": 0.006845793540588369
+ },
+ {
+  "a": 0.6,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 3.0
+  },
+  "y_etoile": 1.0365077617721923,
+  "ln_mesure": 0.006104891875804143,
+  "ln_loi_action": -0.011575201778479236,
+  "ecart": 0.01768009365428338
+ },
+ {
+  "a": 0.6,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.45,
+   "tau": 6.0
+  },
+  "y_etoile": 1.0365077617721923,
+  "ln_mesure": -0.011895438288142985,
+  "ln_loi_action": -0.024859359225019872,
+  "ecart": 0.012963920936876887
+ },
+ {
+  "a": 0.6,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "sauter",
+  "p": {
+   "E0": 0.9,
+   "tau": 6.0
+  },
+  "y_etoile": 1.0365077617721923,
+  "ln_mesure": -0.0011660064800132124,
+  "ln_loi_action": -0.017101625802391225,
+  "ecart": 0.01593561932237801
+ },
+ {
+  "a": 0.6,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.5,
+   "tau": 3.0
+  },
+  "y_etoile": 1.0365077617721923,
+  "ln_mesure": 0.0017267328726364376,
+  "ln_loi_action": -0.009063856749937546,
+  "ecart": 0.010790589622573983
+ },
+ {
+  "a": 0.6,
+  "graine": 2,
+  "modele": "structure",
+  "impulsion": "gauss",
+  "p": {
+   "E0": 0.8,
+   "tau": 5.0
+  },
+  "y_etoile": 1.0365077617721923,
+  "ln_mesure": 0.002847657030639803,
+  "ln_loi_action": -0.017033871347301183,
+  "ecart": 0.019881528377940987
+ }
+]

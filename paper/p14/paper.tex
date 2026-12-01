@@ -1,0 +1,212 @@
+% Article 10, paper 14 --- lattice Dirac operators for pair production: two error laws, learned unitary C-symmetric
+% operators, and the complex-zero margin. Version 2 (rewritten prose), 2026-12-01. Every number comes from RESULTS.md
+% (which cites runs/); figure from paper/p14/figures.py (reads runs/e1g, runs/e1h). Not published.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,enumitem}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\fail}[1]{\textbf{#1}}
+
+\title{Hidden zeros in the complex plane predict where\\ lattice simulations of pair creation break down\\[4pt]
+\large Two parameter-free error laws, learned unitary C-symmetric Dirac operators,\\ and a certificate computed from the
+stencil alone}
+\author{Youssef Mouhtada\\ \small Independent researcher}
+\date{\small Preprint, 1 December 2026 \quad doi:\href{https://doi.org/10.5281/zenodo.24721493}{10.5281/zenodo.24721493}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Real-time lattice simulations of electron--positron pair creation in strong fields pay either for fermion doublers or,
+with Wilson fermions, for an error of first order in the lattice spacing; against the exact Sauter pulse we measure
+$+31\,\%$ at $am=0.1$, and a factor $2.014$ for naive fermions. We explain this error, remove most of it, and show how to
+predict where the remedy fails. In the tunnelling regime the Wilson error follows a parameter-free effective-velocity
+law, $c=\sqrt{1+r\,am}$; in the multiphoton regime it follows the lattice mixing angle; both laws hold on unseen pulses
+and fail, as predicted, outside their regime. Learned lattice Hamiltonians that are unitary and charge-conjugation
+symmetric by construction reproduce the exact pair density to $0.1\,\%$ on unseen pulses at $am=0.3$, about a hundred
+times better than a dispersion-fitted baseline, and to $1.6\,\%$ at $am=0.6$. Their failure in strong fields has a
+precise cause: a lattice operator has spurious complex zeros of $\omega^2(q)$, invisible on the real axis, which open a
+second tunnelling channel. The margin $\Delta\Gamma$ between the physical and the first visible spurious action,
+computed in milliseconds from the stencil coefficients, predicts the field $E^*=\Delta\Gamma/\ln100$ beyond which an
+operator fails, before any simulation: rank correlation 0.74 and 8/9 thresholds within $\pm25\,\%$, then 0.905 on 13
+further operators, where the quantitative band did not hold. For fermionic preheating, the Wilson error is a mass-term
+error carried by Stückelberg phases, which a Hamber--Wu-type term removes by three to four orders of magnitude in
+3+1 dimensions.
+\end{abstract}
+
+\section{Introduction}
+The creation of electron--positron pairs from the vacuum by a strong electric field, the Sauter--Schwinger effect, is
+one of the cleanest non-perturbative predictions of quantum field theory. Beyond a few exactly solvable field profiles,
+it is computed numerically, increasingly on lattices in real time, both in classical simulations of preheating and
+string breaking \cite{BergesGelfandPruschke2011,BergesGelfandSexty2014,HebenstreitBergesGelfand2013,SpitzBerges2019} and
+in proposals for quantum simulators, which favour coarse lattices. Lattice fermions bring a known dilemma
+\cite{HamberWu1983}: naive discretizations produce doublers, and Wilson's remedy lifts them with a mass term that breaks
+the continuum limit at first order in the spacing $a$.
+
+This paper is about what that error is, how to remove it on coarse lattices, and how to certify the result. We report
+four findings.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item The Wilson error obeys two parameter-free laws, one per regime of pair creation (Sec.~\ref{sec:laws}).
+\item Lattice Hamiltonians learned under exact unitarity and charge-conjugation symmetry remove most of the error on
+  coarse lattices (Sec.~\ref{sec:learned}).
+\item Their residual failures in strong fields are caused by spurious complex zeros of the lattice dispersion, and a
+  margin computed from the stencil alone predicts where they occur (Sec.~\ref{sec:zeros}).
+\item In fermionic preheating the Wilson error is a mass-term error, and an improved mass term suppresses it
+  (Sec.~\ref{sec:preheat}).
+\end{enumerate}
+Every test was pre-registered in a dated plan, with criteria that were never revised; the failures are reported in the
+text with their causes.
+
+\section{Exact reference and the two defects}\label{sec:ref}
+We consider the 1+1-dimensional Dirac equation in a homogeneous time-dependent field $E(t)=-\dot A(t)$. Each lattice
+mode $k$ then evolves independently with $q(t)=a\bigl(k-A(t)\bigr)$ and
+\begin{equation}\label{eq:H}
+H(q)=\sigma_x\,\frac{P(q)}{a}+\sigma_z\,M(q),\qquad \omega^2(q)=\frac{P(q)^2}{a^2}+M(q)^2 ,
+\end{equation}
+where $P$ and $M$ are trigonometric polynomials fixed by the discretization (for Wilson fermions, $P=\sin q$ and
+$M=m+r(1-\cos q)/a$). The Sauter pulse has an exact solution (Narozhny--Nikishov), which our direct integration
+reproduces to $8.0\times10^{-10}$ over 332 modes; lattice dispersions agree with their formulas to $4\times10^{-14}$.
+Against this reference, naive fermions produce $2.014$ times the exact pair density, half of it in the doubler zone, as
+predicted. Wilson fermions with $r=1$ produce $1.307$ times the exact density at $am=0.1$; the pre-registered band
+$[0.9,1.1]$ was \fail{missed}, and the excess was measured to halve with the spacing (1.307, 1.148, 1.073, 1.036 for
+$a=0.1,0.05,0.025,0.0125$): an error of first order in $a$.
+
+\section{Two laws for the Wilson error}\label{sec:laws}
+Pair creation has two regimes, separated by the Keldysh parameter $\gamma$. In the tunnelling regime ($\gamma<1$) the
+transition is controlled by a complex turning point, where the Wilson mass term changes the effective velocity of light
+to $c=\sqrt{1+r\,am}$. Our first test of this law mixed both regimes and \fail{failed} on 36 cases. Restricted to the
+tunnelling regime and to 32 unseen pulses, it held: the ratio $\ln n_W/\ln n_{\rm law}$ lies in $[0.931,1.065]$, the
+logarithmic deviation is at most $0.0218$, and a Wilson operator corrected by this law keeps at most $10.7\,\%$ of the
+original error. Outside the regime it fails, as predicted, with ratios below 0.8 in 75\,\% of multiphoton cases.
+
+In the multiphoton regime ($\gamma\gtrsim1$) creation is resonant and real-frequency physics dominates. First-order
+adiabatic perturbation theory with the lattice \emph{mixing angle} $\theta(q)=\operatorname{atan2}(h_x,h_z)$ predicts
+the Wilson error without any parameter: on 32 unseen pulses the median deviation is $0.0068$ and the largest $0.0148$,
+all within the pre-registered $0.02$, and the median is $0.18$ times that of the tunnelling law. In the tunnelling regime
+this second law \fail{fails} (72\,\% within 0.03), which is again what the mechanism implies: there, the tunnelling law
+is the right one (median $0.0048$). Two regimes, two mechanisms, two laws without free parameters.
+
+\section{Learned unitary, C-symmetric Dirac operators}\label{sec:learned}
+We learn the stencil coefficients of $P$ and $M$ in \eqref{eq:H}, with range 3, under two exact constraints: the
+Hamiltonian is Hermitian and charge-conjugation symmetric by construction, and it is propagated by an exactly unitary
+map. In every run the violation of C is exactly zero and the norm drift stays below $4.7\times10^{-14}$. Training uses
+exact Sauter pair densities; tests use eight unseen pulse shapes (Sauter, Gaussian and assisted pulses), three seeds,
+and parameter-matched baselines, the strongest of which is a stencil fitted to the continuum dispersion.
+
+At $am=0.1$ and $0.3$ the learned operator reaches a test maximum of $0.5\,\%$ and $1.4\,\%$, against $35.5\,\%$ and
+$126\,\%$ for Wilson. At $am=0.6$ the pre-registered median advantage \fail{failed} on one seed out of three. We traced
+this to two causes, each tested separately: an incomplete training grid (corrected, 3/3 seeds) and insufficient
+coverage of pulse shapes (two added shapes, 3/3 seeds, test maximum 0.021--0.026, median four to seven times below the
+dispersion baseline and thirty to sixty times below Wilson). A prediction we had written in advance, that the gain
+would be largest on assisted pulses, was \fail{refuted}: the learned operator gains most on smooth pulses, which belong
+to the tunnelling regime it was trained on. With the final protocol, the learned operator at $am=0.3$ stays within
+$0.1\,\%$ of the exact result on every unseen pulse for all three seeds, with a median about a hundred times below the
+dispersion baseline. At $am=0.6$ one seed reached $0.067$ on the strongest pulse and the pre-registered maximum
+\fail{failed}. Understanding that failure led to the main result of this paper.
+
+\section{Spurious complex zeros and the margin $\Delta\Gamma$}\label{sec:zeros}
+For a slowly varying field, the Dykhne--Davis--Pechukas formula \cite{Dykhne1962,DavisPechukas1976} writes the
+transition probability as a sum over the zeros $q_j$ of $\omega^2$ in the upper half-plane,
+\begin{equation}\label{eq:ddp}
+p\approx\Bigl|\sum_j e^{-\Gamma_j/(2E)+i\varphi_j}\Bigr|^2,\qquad
+\Gamma_j=\frac4a\,\Bigl|\Im\!\int_{\Re q_j}^{q_j}\omega(q)\,dq\Bigr| .
+\end{equation}
+In the continuum there is a single zero, with $\Gamma=\pi$: Schwinger's $e^{-\pi/E}$. A lattice operator of range $R$
+has many more: $P\pm iM=0$ is a polynomial equation of degree $2R$ in $e^{iq}$, with $4R$ roots, of which one is the
+physical zero. Training constrains the operator only on the real axis, so nothing prevents a spurious zero from
+approaching it. Such a zero adds a channel of relative weight $e^{-\Delta\Gamma/E}$, with $\Delta\Gamma=\Gamma_2-\Gamma_1$.
+It is invisible in weak fields, interferes with the physical channel as the field grows --- the error oscillates in
+sign --- and dominates beyond
+\begin{equation}\label{eq:Estar}
+E^*=\frac{\Delta\Gamma}{\ln(1/\epsilon)},\qquad \epsilon=10^{-2}.
+\end{equation}
+Not every zero counts. A zero contributes only if a line of steepest descent of $\Im\!\int\omega\,dq$ connects it to the
+real axis on the physical sheet; we call this the Stokes-visibility rule, in the spirit of the dissipative paths of
+\cite{JoyeKunzPfister1991}. Two families of spurious zeros appear. Near the edge of the Brillouin zone, linearizing
+$P$ around $q=\pi$ gives a Landau--Zener action $\Gamma_{\rm edge}\approx\pi M(\pi)^2/|v_\pi|$, with $v_\pi=P'(\pi)$, which
+agrees with the exact action to 2--15\,\%: the electron, performing Bloch oscillations, undergoes Zener breakdown into
+the doubler branch. Away from the edge, the zeros are complex quasi-crossings created by the higher harmonics of the
+stencil. For an operator that failed, the transient population rises at the predicted value of $\Re q$, before the
+physical crossing.
+
+\paragraph{Tests.} The margin was tested twice, on operators never used to formulate it. On nine models (E1g A), the
+rank correlation between predicted $E^*$ and observed threshold is $0.74$ ($p=0.022$) and eight thresholds out of nine
+are consistent within $\pm25\,\%$; both criteria held. On thirteen further operators, spanning three spacings and two
+other training families (E1h), the ranking held again, $\rho=0.905$ ($p=2\times10^{-5}$), but the $\pm25\,\%$ band
+\fail{did not} (8/13). The five misses share a cause in the observable rather than in the zeros: a smooth drift of
+the physical action $\Gamma_1$ crosses the threshold without the sign-oscillating signature of a second channel.
+Figure~\ref{fig:marge} shows both the mechanism and the prediction.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig_marge.pdf}
+\caption{(a) Error against peak field for three learned operators at $am=0.6$. The operator with a large margin stays
+exact; the others oscillate in sign, the signature of interference with the spurious channel, and fail near the
+predicted $E^*$ (dotted). (b) Predicted $E^*$, computed from the stencil coefficients alone before any simulation,
+against the observed threshold. Shaded: $\pm25\,\%$. Triangles: no threshold up to the end of the scan (lower
+bounds).}
+\label{fig:marge}
+\end{figure}
+
+\paragraph{Textbook operators.} Because $\Delta\Gamma$ requires no simulation, it applies to standard improved
+operators at once. At $am=0.6$, NNLO improvement with a Wilson term has $E^*=1.8$ and NLO improvement $E^*=7.0$, while
+the plain Wilson operator has no spurious zero below $\Im q=3$. Higher-order improvement brings spurious zeros closer to
+the real axis on coarse lattices. This is irrelevant at the fine spacings of \cite{SpitzBerges2019} ($am\approx0.05$)
+but matters for $am\gtrsim0.3$, the regime of small quantum simulators.
+
+\paragraph{The margin as a training target.} With a target $\Delta\Gamma\ge8$, both training arms reach a test maximum
+below $0.016$ on all three seeds at $am=0.6$, which repairs the failure of the previous section; but a guarantee up to
+$E_0=1.5$ was \fail{not} obtained (0.060 and 0.032), and the theory itself explains why: $\Delta\Gamma=8$ gives
+$E^*=1.74$, too close to 1.5 given the $\pm25\,\%$ margin. With $\Delta\Gamma\ge10$, the margin-only arm reaches a test
+maximum of 0.0099--0.0167 and a strong-field error of at most 0.0266 on all three seeds; one seed, however, stopped at
+$\Delta\Gamma=9.99982$, missing the pre-registered validity condition by $2\times10^{-5}$ in relative terms, so this arm
+is \fail{formally inconclusive}. The claim we make is accordingly restricted: at $am=0.6$ the learned operators are
+exact to $1.6\,\%$ on the unseen pulses of the test set ($E_0\le0.9$), and at $am=0.3$ the large-margin operator is
+exact to $5\times10^{-4}$ up to $E_0=2$.
+
+\section{Fermionic preheating}\label{sec:preheat}
+After inflation, fermions are produced by an oscillating Yukawa mass $m(t)=m_0+g\Phi\cos Mt$. Here the field enters
+through the mass, not through the momentum. Our pre-registered prediction of an $O(a^2)$ Wilson error at $m_0=0$
+\fail{was refuted}: the first-order coefficient halves but does not vanish, because Stückelberg phases between
+successive non-adiabatic crossings keep an $O(a)$ contribution, and strong preheating is controlled by $a\,k_*^2$ rather
+than by $am$. Changing the derivative to fourth order leaves the error unchanged (ratio 0.97--1.28), so the culprit is
+the mass term. Replacing it by $(1-\cos q)^2/2$, a member of the Hamber--Wu family \cite{HamberWu1983}, together with a
+fourth-order derivative, reduces the error by factors of 80 to 17\,000 at equal spacing in 1+1 dimensions. In 3+1
+dimensions, where Wilson errs by 20--58\,\% on the produced fermion number at $g\Phi=16$, the same construction with
+$\sum_i(1-\cos q_i)^2/2$ reduces the error by factors of $10^3$ to $3.6\times10^4$ without reopening the doublers.
+
+\section{Discussion}
+The common thread of these results is the complex plane of lattice momentum. On the real axis a lattice operator can be
+fitted as closely as one wishes; what decides its behaviour in strong fields is where its dispersion vanishes in the
+complex plane. The margin $\Delta\Gamma$ turns this into a number that can be computed before any simulation and used
+either as a certificate of validity or as a training constraint. The mechanism near the zone edge, Zener tunnelling
+into a doubler branch, is known in other guises in quantum simulators and optical lattices; what we add is a single
+criterion that covers edge and off-edge zeros and is validated by prediction. Our results are limited to homogeneous
+fields, to 1+1-dimensional learned operators, and to preheating without backreaction; the visibility rule is stated and
+tested, not proved; and the quantitative threshold band has been confirmed on one family of models only. Spatially
+inhomogeneous fields (Klein tunnelling) and 2+1 dimensions are the next tests.
+
+\section*{Statement on the use of LLMs}
+The theory and research direction are the author's. The code was written by LLMs (Claude) under the author's
+direction. Experiments, pre-registrations and analyses were carried out in collaboration. All numbers come from logged
+runs.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\bibitem{BergesGelfandPruschke2011} J.~Berges, D.~Gelfand and J.~Pruschke, Phys.\ Rev.\ Lett.\ 107, 061301 (2011), arXiv:1012.4632.
+\bibitem{BergesGelfandSexty2014} J.~Berges, D.~Gelfand and D.~Sexty, Phys.\ Rev.\ D 89, 025001 (2014), arXiv:1308.2180.
+\bibitem{HebenstreitBergesGelfand2013} F.~Hebenstreit, J.~Berges and D.~Gelfand, Phys.\ Rev.\ D 87, 105006 (2013), arXiv:1302.5537.
+\bibitem{SpitzBerges2019} D.~Spitz and J.~Berges, Phys.\ Rev.\ D 99, 036020 (2019), arXiv:1812.05835.
+\bibitem{HamberWu1983} H.~W.~Hamber and C.~M.~Wu, Phys.\ Lett.\ B 133, 351 (1983).
+\bibitem{Dykhne1962} A.~M.~Dykhne, Sov.\ Phys.\ JETP 14, 941 (1962).
+\bibitem{DavisPechukas1976} J.~P.~Davis and P.~Pechukas, J.\ Chem.\ Phys.\ 64, 3129 (1976).
+\bibitem{JoyeKunzPfister1991} A.~Joye, H.~Kunz and C.-E.~Pfister, Ann.\ Phys.\ 208, 299 (1991).
+\end{thebibliography}
+\end{document}

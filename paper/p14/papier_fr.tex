@@ -1,0 +1,226 @@
+% Article 10, papier 14 --- version française de paper.tex (version 2, même contenu, mêmes chiffres).
+% Chaque chiffre vient de RESULTS.md (qui cite runs/) ; figure : python paper/p14/figures.py --fr.
+% Prépublication, 2026-12-01. Compiler : latexmk -pdf papier_fr.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,enumitem,icomma}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\fail}[1]{\textbf{#1}}
+
+\title{Des zéros cachés dans le plan complexe prédisent où\\ les simulations sur réseau de la création de paires
+échouent\\[4pt]
+\large Deux lois d'erreur sans paramètre, des opérateurs de Dirac appris unitaires et C-symétriques,\\ et un certificat
+calculé à partir du seul stencil}
+\author{Youssef Mouhtada\\ \small Chercheur indépendant}
+\date{\small Prépublication, 1\textsuperscript{er} décembre 2026 \quad doi:\href{https://doi.org/10.5281/zenodo.24721493}{10.5281/zenodo.24721493}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Les simulations sur réseau, en temps réel, de la création de paires électron--positon en champ fort paient soit le prix
+des doubleurs de fermions, soit, avec les fermions de Wilson, celui d'une erreur du premier ordre en le pas du réseau ;
+contre l'impulsion de Sauter exacte, nous mesurons $+31\,\%$ à $am=0,1$, et un facteur $2,014$ pour des fermions
+naïfs. Nous expliquons cette erreur, en supprimons l'essentiel, et montrons comment prédire où le remède échoue. En
+régime tunnel, l'erreur de Wilson suit une loi de vitesse effective sans paramètre, $c=\sqrt{1+r\,am}$ ; en régime
+multiphotonique, elle suit l'angle de mélange du réseau ; les deux lois tiennent sur des impulsions jamais vues et
+échouent, comme prédit, hors de leur régime. Des hamiltoniens de réseau appris, unitaires et symétriques sous la
+conjugaison de charge par construction, reproduisent la densité de paires exacte à $0,1\,\%$ près sur des impulsions
+jamais vues à $am=0,3$, environ cent fois mieux qu'une référence ajustée à la dispersion, et à $1,6\,\%$ près à
+$am=0,6$. Leur échec en champ fort a une cause précise : un opérateur de réseau possède des zéros complexes parasites de
+$\omega^2(q)$, invisibles sur l'axe réel, qui ouvrent un second canal tunnel. La marge $\Delta\Gamma$ entre l'action
+physique et la première action parasite visible, calculée en quelques millisecondes à partir des coefficients du
+stencil, prédit avant toute simulation le champ $E^*=\Delta\Gamma/\ln100$ au-delà duquel un opérateur échoue :
+corrélation de rang 0,74 et 8 seuils sur 9 à $\pm25\,\%$ près, puis 0,905 sur 13 autres opérateurs, sur lesquels la
+bande quantitative n'a pas tenu. Dans le préchauffage fermionique, l'erreur de Wilson est une erreur du terme de masse,
+portée par des phases de Stückelberg, qu'un terme de type Hamber--Wu supprime de trois à quatre ordres de grandeur en
+3+1 dimensions.
+\end{abstract}
+
+\section{Introduction}
+La création de paires électron--positon à partir du vide par un champ électrique intense, l'effet Sauter--Schwinger, est
+l'une des prédictions non perturbatives les plus nettes de la théorie quantique des champs. Au-delà de quelques profils
+de champ exactement solubles, on la calcule numériquement, de plus en plus sur des réseaux en temps réel, aussi bien dans
+des simulations classiques du préchauffage et de la rupture de corde
+\cite{BergesGelfandPruschke2011,BergesGelfandSexty2014,HebenstreitBergesGelfand2013,SpitzBerges2019} que dans des
+propositions de simulateurs quantiques, qui privilégient les réseaux grossiers. Les fermions sur réseau posent un
+dilemme connu \cite{HamberWu1983} : les discrétisations naïves produisent des doubleurs, et le remède de Wilson les
+écarte par un terme de masse qui brise la limite continue au premier ordre en le pas $a$.
+
+Cet article porte sur la nature de cette erreur, sur la façon de la supprimer sur réseau grossier, et sur la façon de
+certifier le résultat. Nous rapportons quatre résultats.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item L'erreur de Wilson obéit à deux lois sans paramètre, une par régime de création de paires (sect.~\ref{sec:laws}).
+\item Des hamiltoniens de réseau appris sous unitarité et symétrie de conjugaison de charge exactes suppriment l'essentiel
+  de l'erreur sur réseau grossier (sect.~\ref{sec:learned}).
+\item Leurs échecs résiduels en champ fort viennent de zéros complexes parasites de la dispersion du réseau, et une marge
+  calculée à partir du seul stencil prédit où ils surviennent (sect.~\ref{sec:zeros}).
+\item Dans le préchauffage fermionique, l'erreur de Wilson est une erreur du terme de masse, qu'un terme de masse amélioré
+  supprime (sect.~\ref{sec:preheat}).
+\end{enumerate}
+Chaque test a été pré-enregistré dans un plan daté, avec des critères jamais révisés ; les échecs sont rapportés dans le
+texte avec leurs causes.
+
+\section{Référence exacte et les deux défauts}\label{sec:ref}
+Nous considérons l'équation de Dirac à 1+1 dimensions dans un champ homogène dépendant du temps $E(t)=-\dot A(t)$. Chaque
+mode $k$ du réseau évolue alors indépendamment, avec $q(t)=a\bigl(k-A(t)\bigr)$ et
+\begin{equation}\label{eq:H}
+H(q)=\sigma_x\,\frac{P(q)}{a}+\sigma_z\,M(q),\qquad \omega^2(q)=\frac{P(q)^2}{a^2}+M(q)^2 ,
+\end{equation}
+où $P$ et $M$ sont des polynômes trigonométriques fixés par la discrétisation (pour les fermions de Wilson, $P=\sin q$ et
+$M=m+r(1-\cos q)/a$). L'impulsion de Sauter a une solution exacte (Narozhny--Nikishov), que notre intégration directe
+reproduit à $8,0\times10^{-10}$ près sur 332 modes ; les dispersions de réseau concordent avec leurs formules à
+$4\times10^{-14}$ près. Contre cette référence, les fermions naïfs produisent $2,014$ fois la densité de paires exacte,
+dont la moitié dans la zone des doubleurs, comme prédit. Les fermions de Wilson avec $r=1$ produisent $1,307$ fois la
+densité exacte à $am=0,1$ ; la bande pré-enregistrée $[0,9 ; 1,1]$ a été \fail{manquée}, et l'excès a été mesuré : il est
+divisé par deux à chaque division du pas (1,307 ; 1,148 ; 1,073 ; 1,036 pour $a=0,1$ ; $0,05$ ; $0,025$ ; $0,0125$),
+signe d'une erreur du premier ordre en $a$.
+
+\section{Deux lois pour l'erreur de Wilson}\label{sec:laws}
+La création de paires a deux régimes, séparés par le paramètre de Keldysh $\gamma$. En régime tunnel ($\gamma<1$), la
+transition est commandée par un point tournant complexe, où le terme de masse de Wilson change la vitesse effective de
+la lumière en $c=\sqrt{1+r\,am}$. Notre premier test de cette loi mêlait les deux régimes et a \fail{échoué} sur 36 cas.
+Restreinte au régime tunnel et à 32 impulsions jamais vues, elle a tenu : le rapport $\ln n_W/\ln n_{\rm loi}$ est compris
+dans $[0,931 ; 1,065]$, l'écart logarithmique vaut au plus $0,0218$, et un opérateur de Wilson corrigé par cette loi ne
+garde que $10,7\,\%$ au plus de l'erreur initiale. Hors du régime, elle échoue comme prédit, avec des rapports
+inférieurs à 0,8 dans 75\,\% des cas multiphotoniques.
+
+En régime multiphotonique ($\gamma\gtrsim1$), la création est résonante et la physique aux fréquences réelles domine. La
+théorie des perturbations adiabatiques au premier ordre, avec l'\emph{angle de mélange} du réseau
+$\theta(q)=\operatorname{atan2}(h_x,h_z)$, prédit l'erreur de Wilson sans aucun paramètre : sur 32 impulsions jamais
+vues, l'écart médian vaut $0,0068$ et le plus grand $0,0148$, tous sous le seuil pré-enregistré de $0,02$, et la médiane
+vaut $0,18$ fois celle de la loi tunnel. En régime tunnel, cette seconde loi \fail{échoue} (72\,\% sous 0,03), ce qui est
+de nouveau ce qu'implique le mécanisme : là, c'est la loi tunnel qui est la bonne (médiane $0,0048$). Deux régimes, deux
+mécanismes, deux lois sans paramètre libre.
+
+\section{Opérateurs de Dirac appris, unitaires et C-symétriques}\label{sec:learned}
+Nous apprenons les coefficients de stencil de $P$ et $M$ dans \eqref{eq:H}, de portée 3, sous deux contraintes exactes :
+le hamiltonien est hermitien et symétrique sous la conjugaison de charge par construction, et il est propagé par une
+application exactement unitaire. Dans chaque calcul, la violation de C vaut exactement zéro et la dérive de norme reste
+sous $4,7\times10^{-14}$. L'entraînement utilise des densités de paires de Sauter exactes ; les tests portent sur huit
+formes d'impulsion jamais vues (Sauter, gaussiennes et impulsions assistées), trois graines, et des références appariées
+en nombre de paramètres, dont la plus forte est un stencil ajusté à la dispersion du continu.
+
+À $am=0,1$ et $0,3$, l'opérateur appris atteint un maximum de test de $0,5\,\%$ et $1,4\,\%$, contre $35,5\,\%$ et
+$126\,\%$ pour Wilson. À $am=0,6$, l'avantage médian pré-enregistré a \fail{échoué} sur une graine sur trois. Nous l'avons
+ramené à deux causes, testées séparément : une grille d'entraînement incomplète (corrigée, 3/3 graines) et une
+couverture insuffisante des formes d'impulsion (deux formes ajoutées, 3/3 graines, maximum de test de 0,021 à 0,026,
+médiane quatre à sept fois sous la référence de dispersion et trente à soixante fois sous Wilson). Une prédiction écrite
+à l'avance, selon laquelle le gain serait le plus grand sur les impulsions assistées, a été \fail{réfutée} : l'opérateur
+appris gagne surtout sur les impulsions lisses, qui relèvent du régime tunnel sur lequel il a été entraîné. Avec le
+protocole final, l'opérateur appris à $am=0,3$ reste à $0,1\,\%$ près du résultat exact sur toutes les impulsions jamais
+vues, pour les trois graines, avec une médiane environ cent fois sous la référence de dispersion. À $am=0,6$, une graine
+a atteint $0,067$ sur l'impulsion la plus forte, et le maximum pré-enregistré a \fail{échoué}. C'est en comprenant cet
+échec que nous sommes arrivés au résultat principal de cet article.
+
+\section{Zéros complexes parasites et marge $\Delta\Gamma$}\label{sec:zeros}
+Pour un champ lentement variable, la formule de Dykhne--Davis--Pechukas \cite{Dykhne1962,DavisPechukas1976} écrit la
+probabilité de transition comme une somme sur les zéros $q_j$ de $\omega^2$ dans le demi-plan supérieur,
+\begin{equation}\label{eq:ddp}
+p\approx\Bigl|\sum_j e^{-\Gamma_j/(2E)+i\varphi_j}\Bigr|^2,\qquad
+\Gamma_j=\frac4a\,\Bigl|\Im\!\int_{\Re q_j}^{q_j}\omega(q)\,dq\Bigr| .
+\end{equation}
+Dans le continu, il n'y a qu'un zéro, avec $\Gamma=\pi$ : le $e^{-\pi/E}$ de Schwinger. Un opérateur de réseau de portée
+$R$ en a bien davantage : $P\pm iM=0$ est une équation polynomiale de degré $2R$ en $e^{iq}$, avec $4R$ racines, dont une
+seule est le zéro physique. L'entraînement ne contraint l'opérateur que sur l'axe réel ; rien n'empêche donc un zéro
+parasite de s'en approcher. Un tel zéro ajoute un canal de poids relatif $e^{-\Delta\Gamma/E}$, avec
+$\Delta\Gamma=\Gamma_2-\Gamma_1$. Il est invisible en champ faible, interfère avec le canal physique quand le champ
+croît --- l'erreur oscille en signe --- et domine au-delà de
+\begin{equation}\label{eq:Estar}
+E^*=\frac{\Delta\Gamma}{\ln(1/\epsilon)},\qquad \epsilon=10^{-2}.
+\end{equation}
+Tous les zéros ne comptent pas. Un zéro ne contribue que si une ligne de plus grande pente de $\Im\!\int\omega\,dq$ le
+relie à l'axe réel sur le feuillet physique ; nous appelons cela la règle de visibilité de Stokes, dans l'esprit des
+chemins dissipatifs de \cite{JoyeKunzPfister1991}. Deux familles de zéros parasites apparaissent. Près du bord de la zone
+de Brillouin, la linéarisation de $P$ autour de $q=\pi$ donne une action de Landau--Zener
+$\Gamma_{\rm bord}\approx\pi M(\pi)^2/|v_\pi|$, avec $v_\pi=P'(\pi)$, en accord avec l'action exacte à 2--15\,\% près :
+l'électron, en oscillations de Bloch, subit un claquage Zener vers la branche du doubleur. Loin du bord, les zéros sont
+des quasi-croisements complexes créés par les harmoniques supérieures du stencil. Pour un opérateur qui a échoué, la
+population transitoire monte à la valeur de $\Re q$ prédite, avant le croisement physique.
+
+\paragraph{Tests.} La marge a été testée deux fois, sur des opérateurs qui n'avaient pas servi à la formuler. Sur neuf
+modèles (E1g A), la corrélation de rang entre le $E^*$ prédit et le seuil observé vaut $0,74$ ($p=0,022$) et huit seuils
+sur neuf sont cohérents à $\pm25\,\%$ près ; les deux critères ont tenu. Sur treize autres opérateurs, couvrant trois pas
+de réseau et deux autres familles d'entraînement (E1h), le classement a de nouveau tenu, $\rho=0,905$
+($p=2\times10^{-5}$), mais la bande de $\pm25\,\%$ \fail{n'a pas tenu} (8/13). Les cinq écarts ont une cause commune dans
+l'observable plutôt que dans les zéros : une dérive lisse de l'action physique $\Gamma_1$ franchit le seuil sans la
+signature d'oscillation de signe propre à un second canal. La figure~\ref{fig:marge} montre à la fois le mécanisme et la
+prédiction.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig_marge_fr.pdf}
+\caption{(a) Erreur en fonction du champ maximal pour trois opérateurs appris à $am=0,6$. L'opérateur à grande marge reste
+exact ; les autres oscillent en signe, signature de l'interférence avec le canal parasite, puis échouent près du $E^*$
+prédit (pointillés). (b) $E^*$ prédit, calculé à partir des seuls coefficients du stencil avant toute simulation, contre
+le seuil observé. Zone grisée : $\pm25\,\%$. Triangles : aucun seuil jusqu'à la fin du balayage (bornes inférieures).}
+\label{fig:marge}
+\end{figure}
+
+\paragraph{Opérateurs de manuel.} Comme $\Delta\Gamma$ ne demande aucune simulation, il s'applique immédiatement aux
+opérateurs améliorés standard. À $am=0,6$, l'amélioration NNLO avec terme de Wilson a $E^*=1,8$ et l'amélioration NLO
+$E^*=7,0$, tandis que l'opérateur de Wilson simple n'a aucun zéro parasite sous $\Im q=3$. Plus l'amélioration est
+d'ordre élevé, plus les zéros parasites se rapprochent de l'axe réel sur réseau grossier. C'est sans conséquence aux pas
+fins de \cite{SpitzBerges2019} ($am\approx0,05$), mais compte pour $am\gtrsim0,3$, le régime des petits simulateurs
+quantiques.
+
+\paragraph{La marge comme cible d'entraînement.} Avec une cible $\Delta\Gamma\ge8$, les deux bras d'entraînement
+atteignent un maximum de test sous $0,016$ sur les trois graines à $am=0,6$, ce qui répare l'échec de la section
+précédente ; mais une garantie jusqu'à $E_0=1,5$ n'a \fail{pas} été obtenue (0,060 et 0,032), et la théorie elle-même
+explique pourquoi : $\Delta\Gamma=8$ donne $E^*=1,74$, trop près de 1,5 compte tenu de la marge de $\pm25\,\%$. Avec
+$\Delta\Gamma\ge10$, le bras « marge seule » atteint un maximum de test de 0,0099 à 0,0167 et une erreur en champ fort
+d'au plus 0,0266 sur les trois graines ; une graine s'est toutefois arrêtée à $\Delta\Gamma=9,99982$, manquant la
+condition de validité pré-enregistrée de $2\times10^{-5}$ en relatif, de sorte que ce bras est \fail{formellement non
+concluant}. Ce que nous affirmons est donc restreint : à $am=0,6$, les opérateurs appris sont exacts à $1,6\,\%$ près sur
+les impulsions jamais vues du jeu de test ($E_0\le0,9$), et à $am=0,3$ l'opérateur à grande marge est exact à
+$5\times10^{-4}$ près jusqu'à $E_0=2$.
+
+\section{Préchauffage fermionique}\label{sec:preheat}
+Après l'inflation, des fermions sont produits par une masse de Yukawa oscillante $m(t)=m_0+g\Phi\cos Mt$. Le champ entre
+ici par la masse, et non par l'impulsion. Notre prédiction pré-enregistrée d'une erreur de Wilson en $O(a^2)$ à $m_0=0$
+a été \fail{réfutée} : le coefficient du premier ordre est divisé par deux mais ne s'annule pas, parce que les phases de
+Stückelberg entre croisements non adiabatiques successifs gardent une contribution en $O(a)$, et le préchauffage fort est
+commandé par $a\,k_*^2$ plutôt que par $am$. Passer la dérivée à l'ordre 4 laisse l'erreur inchangée (rapport de 0,97 à
+1,28) : le coupable est le terme de masse. Le remplacer par $(1-\cos q)^2/2$, un membre de la famille de Hamber--Wu
+\cite{HamberWu1983}, avec une dérivée d'ordre 4, réduit l'erreur d'un facteur 80 à 17\,000 à pas égal en 1+1
+dimensions. En 3+1 dimensions, où Wilson se trompe de 20 à 58\,\% sur le nombre de fermions produits à $g\Phi=16$, la
+même construction avec $\sum_i(1-\cos q_i)^2/2$ réduit l'erreur d'un facteur $10^3$ à $3,6\times10^4$, sans rouvrir les
+doubleurs.
+
+\section{Discussion}
+Le fil commun de ces résultats est le plan complexe de l'impulsion de réseau. Sur l'axe réel, on peut ajuster un
+opérateur de réseau aussi finement qu'on le souhaite ; ce qui décide de son comportement en champ fort, c'est l'endroit
+où sa dispersion s'annule dans le plan complexe. La marge $\Delta\Gamma$ transforme ce constat en un nombre calculable
+avant toute simulation, utilisable comme certificat de validité ou comme contrainte d'entraînement. Le mécanisme près du
+bord de zone, l'effet tunnel de Zener vers une branche de doubleur, est connu sous d'autres formes dans les simulateurs
+quantiques et les réseaux optiques ; ce que nous ajoutons est un critère unique qui couvre les zéros de bord et hors bord
+et qui est validé par prédiction. Nos résultats se limitent aux champs homogènes, aux opérateurs appris à 1+1 dimensions
+et au préchauffage sans rétroaction ; la règle de visibilité est énoncée et testée, non démontrée ; et la bande
+quantitative de seuil n'a été confirmée que sur une famille de modèles. Les champs spatialement inhomogènes (effet tunnel
+de Klein) et les 2+1 dimensions sont les tests suivants.
+
+\section*{Déclaration sur l'usage des LLM}
+La théorie et la direction de recherche sont celles de l'auteur. Le code a été écrit par des LLM (Claude) sous la
+direction de l'auteur. Les expériences, les pré-enregistrements et les analyses ont été menés en collaboration. Tous les
+chiffres viennent de calculs journalisés.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\bibitem{BergesGelfandPruschke2011} J.~Berges, D.~Gelfand et J.~Pruschke, Phys.\ Rev.\ Lett.\ 107, 061301 (2011), arXiv:1012.4632.
+\bibitem{BergesGelfandSexty2014} J.~Berges, D.~Gelfand et D.~Sexty, Phys.\ Rev.\ D 89, 025001 (2014), arXiv:1308.2180.
+\bibitem{HebenstreitBergesGelfand2013} F.~Hebenstreit, J.~Berges et D.~Gelfand, Phys.\ Rev.\ D 87, 105006 (2013), arXiv:1302.5537.
+\bibitem{SpitzBerges2019} D.~Spitz et J.~Berges, Phys.\ Rev.\ D 99, 036020 (2019), arXiv:1812.05835.
+\bibitem{HamberWu1983} H.~W.~Hamber et C.~M.~Wu, Phys.\ Lett.\ B 133, 351 (1983).
+\bibitem{Dykhne1962} A.~M.~Dykhne, Sov.\ Phys.\ JETP 14, 941 (1962).
+\bibitem{DavisPechukas1976} J.~P.~Davis et P.~Pechukas, J.\ Chem.\ Phys.\ 64, 3129 (1976).
+\bibitem{JoyeKunzPfister1991} A.~Joye, H.~Kunz et C.-E.~Pfister, Ann.\ Phys.\ 208, 299 (1991).
+\end{thebibliography}
+\end{document}
